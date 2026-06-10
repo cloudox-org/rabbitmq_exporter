@@ -1,26 +1,25 @@
 %global debug_package %{nil}
-%global user prometheus
-%global group prometheus
 
-Name: artifactory_exporter
-Version: 1.16.1
+Name:    rabbitmq_exporter
+Version: 1.0.0
 Release: 1%{?dist}
-Summary: Prometheus exporter for JFrog Artifactory stats.
-License: ASL 2.0
-URL:     https://github.com/peimanja/artifactory_exporter
+Summary: Prometheus exporter for RabbitMQ metrics
+License: MIT
+URL:     https://github.com/kbudde/%{name}
 
-Source0: https://github.com/peimanja/artifactory_exporter/releases/download/v%{version}/%{name}-v%{version}-linux-amd64.tar.gz
-Source1: %{name}.unit
+Source0: https://github.com/kbudde/%{name}/releases/download/v%{version}/%{name}_%{version}_linux_amd64.tar.gz
+Source1: %{name}.service
 Source2: %{name}.default
 
 %{?systemd_requires}
 Requires(pre): shadow-utils
 
 %description
-Collects metrics about an Artifactory system
+Prometheus exporter for RabbitMQ metrics.
 
 %prep
-%setup -q -D -c %{name}-v%{version}-linux-amd64
+%setup -c -T -q
+tar xf %{_sourcedir}/%{name}_%{version}_linux_amd64.tar.gz
 
 %build
 /bin/true
@@ -28,8 +27,8 @@ Collects metrics about an Artifactory system
 %install
 mkdir -vp %{buildroot}%{_sharedstatedir}/prometheus
 install -D -m 755 %{name} %{buildroot}%{_bindir}/%{name}
-install -D -m 644 %{SOURCE2} %{buildroot}%{_sysconfdir}/default/%{name}
 install -D -m 644 %{SOURCE1} %{buildroot}%{_unitdir}/%{name}.service
+install -D -m 644 %{SOURCE2} %{buildroot}%{_sysconfdir}/default/%{name}
 
 %pre
 getent group prometheus >/dev/null || groupadd -r prometheus
@@ -49,10 +48,10 @@ exit 0
 %files
 %defattr(-,root,root,-)
 %{_bindir}/%{name}
-%config(noreplace) %{_sysconfdir}/default/%{name}
-%dir %attr(755, %{user}, %{group}) %{_sharedstatedir}/prometheus
 %{_unitdir}/%{name}.service
+%config(noreplace) %{_sysconfdir}/default/%{name}
+%dir %attr(755, prometheus, prometheus)%{_sharedstatedir}/prometheus
 
 %changelog
-* Thu Apr 02 2026 Ivan Garcia <igarcia@cloudox.org> - 1.16.1
-- Initial packaging for the 1.16.1 branch
+* Wed Jun 10 2026 Ivan Garcia <igarcia@cloudox.org> - 1.0.0
+- Initial packaging for the 1.0.0 branch
