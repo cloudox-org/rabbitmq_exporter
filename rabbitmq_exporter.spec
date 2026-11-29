@@ -2,7 +2,7 @@
 
 Name:    rabbitmq_exporter
 Version: 1.0.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Prometheus exporter for RabbitMQ metrics
 License: MIT
 URL:     https://github.com/kbudde/%{name}
@@ -53,6 +53,8 @@ exit 0
 %dir %attr(755, prometheus, prometheus)%{_sharedstatedir}/prometheus
 
 %changelog
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.0.0-3
+- Sign RPMs with the packages@cloudox.org GPG key (CADB06584F4D48AB)
 * Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.0.0-2
 - Publish RPMs as GitHub release assets instead of copying them over SSH
 - Normalize changelog headers
